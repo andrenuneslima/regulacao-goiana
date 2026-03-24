@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal da Regulação - Goiana</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="landing-page" id="landingPage">
+    <h1>Portal da Regulação</h1>
+    <button onclick="iniciarSistema()" class="btn-main">Dados Saúde Regulação</button>
+  </div>
+
+  <main id="app" class="hidden">
+    <header>
+      <h2>Painel de Monitoramento</h2>
+      <button onclick="voltar()" class="btn-voltar">Retornar ao Portal</button>
+    </header>
+
+    <section id="dashboard" class="dashboard">
+      <div class="card">
+        <h3>Maior Fila (Especialidade)</h3>
+        <p>Oftalmologia</p>
+        <span class="alerta">1.409 aguardando</span>
+      </div>
+      <div class="card">
+        <h3>Maior Fila (Exames)</h3>
+        <p>USG (Ultrassom)</p>
+        <span class="alerta">7.473 aguardando</span>
+      </div>
+      <div class="card">
+        <h3>Tempo de Espera Crítico</h3>
+        <p>Neurologia / Eco</p>
+        <span class="alerta">300 dias</span>
+      </div>
+    </section>
+
+    <section class="filtros">
+      <input type="text" id="inputBusca" placeholder="Filtrar especialidade..." onkeyup="filtrar()">
+      <select id="filtroLocal" onchange="filtrar()">
+        <option value="">Todos os Estabelecimentos</option>
+        <option value="PNSV">PNSV (Policlínica)</option>
+        <option value="CSM">CSM (Saúde da Mulher)</option>
+        <option value="UPINHA">UPINHA / Tejucupapo</option>
+        <option value="CASA CRESCER">CASA CRESCER</option>
+        <option value="Ponta de Pedra">Ponta de Pedra</option>
+      </select>
+    </section>
+
+    <div class="tabela-container">
+      <table id="tabelaDados">
+        <thead>
+          <tr>
+            <th>Especialidade / Exame</th>
+            <th>Locais de Atendimento</th>
+            <th>Profissionais / Dias</th>
+            <th>Fila</th>
+            <th>Espera</th>
+          </tr>
+        </thead>
+        <tbody id="corpoTabela">
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
